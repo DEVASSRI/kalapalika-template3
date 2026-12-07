@@ -283,6 +283,8 @@ figure, blockquote { margin: 0; }
 .story-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--sketch-paper); }
 .sketch-stage, .story-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sketch-canvas { display: block; width: 100%; height: 100%; }
+/* p5.js sets touch-action: none on every canvas on the page; keep our drawings scrollable on touch screens */
+.sketch-canvas, .hero-canvas, .story-canvas { touch-action: pan-y pinch-zoom !important; }
 .story-canvas { display: none; }
 .story.has-frames .story-canvas { display: block; }
 .story.has-frames .sketch-stage,

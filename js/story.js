@@ -129,6 +129,8 @@
         window.brush.scaleBrushes(1.5 * bakeScale);
         p.noLoop();
         p5i = p;
+        // p5 turns off touch scrolling on every canvas after setup; give ours back to the page
+        setTimeout(() => document.querySelectorAll(".sketch-canvas, .hero-canvas, .story-canvas").forEach((c) => { c.style.touchAction = "pan-y pinch-zoom"; }), 0);
         resolve();
       };
       // brush fills dry at the end of p5's draw, so every sprite is painted inside a redraw

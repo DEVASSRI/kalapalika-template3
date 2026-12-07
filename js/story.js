@@ -566,12 +566,15 @@
       s = Math.max(cw / 1600, ch / 900);
       cx = 800; cy = 450;
     } else {
-      s = cw / 680;
+      // portrait screens: fit the whole scene to the screen width, nothing runs off the sides.
+      // The table (x 250 to 1350) fills the width in front view, the whole tabletop in the high view,
+      // and the picture sits in the upper part of the screen, above the cards.
       if (view === "front") {
-        const focus = k < 2.6 ? clamp(track(ART_X, k), 340, 1260) - (k > 1 && k < 2.6 ? 60 : 0) : k < 9.6 ? 740 : 640;
-        cx = clamp(focus, 340, 1260); cy = 560 + (0.08 * ch) / s;
+        s = cw / 1180;
+        cx = 800; cy = 560 + (0.12 * ch) / s;
       } else {
-        cx = 800; cy = 500 + (0.12 * ch) / s;
+        s = cw / 1420;
+        cx = 800; cy = 530 + (0.14 * ch) / s;
       }
     }
     return { s, cx, cy };

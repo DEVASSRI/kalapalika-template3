@@ -366,7 +366,7 @@ figure, blockquote { margin: 0; }
 .story-card.side-intro { right: auto; left: 50%; top: var(--s-900); width: min(520px, calc(100% - var(--s-400))); text-align: center; }
 @media (max-width: 899px) {
   .story-card { right: auto; left: 50%; top: auto; bottom: var(--s-800); }
-  .story-card.side-intro { top: var(--s-900); bottom: auto; }
+  .story-card.side-intro { top: auto; bottom: var(--s-800); }
 }
 .card-icon {
   display: grid; place-items: center; width: 40px; height: 40px;
